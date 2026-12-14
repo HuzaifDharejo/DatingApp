@@ -1,0 +1,33 @@
+name: Dependency security review
+on:
+  push:
+    branches: ['security/dependency-remediation']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: DatingApp-SPA
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Audit locked dependencies without installing or running scripts
+        run: npm audit --package-lock-only --json > audit.json
+        continue-on-error: true
+      - name: Upload audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-audit
+          path: DatingApp-SPA/audit.json
+          if-no-files-found: error
+      - name: Verify audit result
+        run: node -e "const a=require('./audit.json'); if(a.error || !a.metadata || a.metadata.vulnerabilities.high || a.metadata.vulnerabilities.critical) process.exit(1)"
