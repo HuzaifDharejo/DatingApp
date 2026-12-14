@@ -1,10 +1,14 @@
+import { environment } from '../environments/environment';
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
 import { HttpClientModule } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { BsDropdownModule, TabsModule, BsDatepickerModule } from 'ngx-bootstrap';
+import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
+import { TabsModule } from 'ngx-bootstrap/tabs';
+import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 
 import { NavComponent } from './nav/nav.component';
@@ -30,7 +34,6 @@ import { MemberEditComponent } from './members/member-edit/member-edit.component
 import { MemberEditResolver } from './_resolver/member-edit.resolver';
 import { PreventUnSavedChenges } from './_guardes/prevent-unsaved-changes.guard';
 
-import { NgxGalleryModule } from 'ngx-gallery';
 import { PhotoEditerComponent } from './members/photo-editer/photo-editer.component';
 import { FileUploadModule } from 'ng2-file-upload';
 
@@ -54,7 +57,7 @@ export function tokenGetter() {
   ],
   imports: [
     BrowserModule,
-    NgxGalleryModule,
+    BrowserAnimationsModule,
     HttpClientModule,
     AppRoutingModule,
     FormsModule,
@@ -63,13 +66,12 @@ export function tokenGetter() {
     TabsModule.forRoot(),
     BsDropdownModule.forRoot(),
     BsDatepickerModule.forRoot(),
-    NgxGalleryModule,
     RouterModule.forRoot(appRoutes),
     JwtModule.forRoot({
       config: {
         tokenGetter,
-        whitelistedDomains: ['localhost:55314'],
-        blacklistedRoutes: ['localhost:55314/api/auth']
+        allowedDomains: environment.production ? [] : ['localhost:55314'],
+        disallowedRoutes: [/\/api\/auth(?:\/|$)/i]
       }
     })
   ],

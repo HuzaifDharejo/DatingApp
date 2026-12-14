@@ -1,20 +1,12 @@
-/* tslint:disable:no-unused-variable */
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
-import { By } from '@angular/platform-browser';
-import { DebugElement } from '@angular/core';
-
+import { configureAppTest } from '../../testing.spec-helper';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MemberListComponent } from './member-list.component';
 
 describe('MemberListComponent', () => {
   let component: MemberListComponent;
   let fixture: ComponentFixture<MemberListComponent>;
 
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [ MemberListComponent ]
-    })
-    .compileComponents();
-  }));
+  beforeEach(configureAppTest);
 
   beforeEach(() => {
     fixture = TestBed.createComponent(MemberListComponent);

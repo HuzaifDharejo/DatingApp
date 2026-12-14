@@ -12,7 +12,8 @@
     "src/**/*.ts"
   ],
   "exclude": [
-    "src/test.ts",
-    "src/**/*.spec.ts"
+    "src/testing/**",
+    "src/**/*.spec.ts",
+    "src/**/*.spec-helper.ts"
   ]
 }

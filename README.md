@@ -23,10 +23,9 @@ DatingApp/
 - Cloudinary (for image uploads)
 
 ### Frontend
-- Angular 8
+- Angular 20
 - Bootstrap 4 / Bootswatch
 - ngx-bootstrap
-- ngx-gallery
 - AlertifyJS
 - Font Awesome
 
@@ -34,8 +33,7 @@ DatingApp/
 
 ### Prerequisites
 - [.NET Core SDK 3.0](https://dotnet.microsoft.com/download)
-- [Node.js](https://nodejs.org/) (for Angular CLI)
-- [Angular CLI](https://cli.angular.io/) (`npm install -g @angular/cli`)
+- [Node.js](https://nodejs.org/) (22.12+ on Node 22, or Node 24)
 
 ### Backend Setup
 
@@ -65,15 +63,15 @@ The API will be available at `https://localhost:5001` or `http://localhost:5000`
 
 2. Install dependencies:
    ```bash
-   npm install
+   npm ci
    ```
 
 3. Start the development server:
    ```bash
-   ng serve
+   npm start
    ```
 
-The application will be available at `http://localhost:4200`.
+The application will be available at `http://127.0.0.1:4200`.
 
 ## Running Tests
 
@@ -86,13 +84,14 @@ dotnet test
 ### Frontend Tests
 ```bash
 cd DatingApp-SPA
-ng test
+npm test
 ```
 
 ### End-to-End Tests
 ```bash
 cd DatingApp-SPA
-ng e2e
+npx playwright install chromium
+npm run e2e
 ```
 
 ## Features

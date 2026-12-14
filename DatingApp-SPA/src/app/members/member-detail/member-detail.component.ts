@@ -3,22 +3,15 @@ import { User } from 'src/app/_models/User';
 import { UserService } from 'src/app/_services/user.service';
 import { AlertifyService } from 'src/app/_services/alertify.service';
 import { ActivatedRoute } from '@angular/router';
-import {
-  NgxGalleryOptions,
-  NgxGalleryImage,
-  NgxGalleryAnimation
-} from 'ngx-gallery';
-
 @Component({
+  standalone: false,
   selector: 'app-member-detail',
   templateUrl: './member-detail.component.html',
   styleUrls: ['./member-detail.component.css']
 })
 export class MemberDetailComponent implements OnInit {
   user: User;
-  galleryOptions: NgxGalleryOptions[];
-  galleryImages: NgxGalleryImage[];
-
+  selectedPhoto = 0;
   constructor(
     private userService: UserService,
     private alertfy: AlertifyService,
@@ -28,29 +21,7 @@ export class MemberDetailComponent implements OnInit {
   ngOnInit() {
     this.route.data.subscribe(data => {
       this.user = data.user;
+      this.selectedPhoto = 0;
     });
-    this.galleryOptions = [
-      {
-        width: '500px',
-        height: '500px',
-        thumbnailsColumns: 4,
-        imageAnimation: NgxGalleryAnimation.Slide,
-        preview: false
-      }
-    ];
-    this.galleryImages = this.getImages();
-  }
-  getImages() {
-    const imagesUrls = [];
-    // tslint:disable-next-line: prefer-for-of
-    for (let i = 0; i < this.user.photos.length; i++) {
-     imagesUrls.push({
-        small: this.user.photos[i].url,
-        medium: this.user.photos[i].url,
-        big: this.user.photos[i].url,
-        discription: this.user.photos[i].discription,
-    })
-    }
-    return imagesUrls;
   }
 }

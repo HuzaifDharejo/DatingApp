@@ -13,7 +13,7 @@ namespace DatingApp.Tests
             var birthdate = new DateTime(2015, 10, 10);
             var expectedAge = 4;
 
-            var result = birthdate.CalculateAge();
+            var result = birthdate.CalculateAge(new DateTime(2019, 10, 10));
 
             Assert.AreEqual(expectedAge, result);
 

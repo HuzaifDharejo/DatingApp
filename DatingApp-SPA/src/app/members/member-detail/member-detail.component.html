@@ -46,7 +46,16 @@
                         <p>{{ user?.interests }}</p>
                     </tab>
                     <tab heading="Photos">
-                        <ngx-gallery [options]="galleryOptions" [images]="galleryImages"></ngx-gallery>
+                        <div *ngIf="user.photos?.length">
+                          <img class="img-fluid" [src]="user.photos[selectedPhoto].url"
+                               [alt]="user.photos[selectedPhoto].discription || user.knownAs">
+                          <div class="d-flex flex-wrap">
+                            <button *ngFor="let photo of user.photos; index as i" type="button"
+                                    class="btn w-25" (click)="selectedPhoto = i" [attr.aria-pressed]="i === selectedPhoto">
+                              <img class="img-thumbnail" [src]="photo.url" [alt]="photo.discription || 'Photo ' + (i + 1)">
+                            </button>
+                          </div>
+                        </div>
                     </tab>
                     <tab heading="Messages">
                         <p>messages will be here</p>
